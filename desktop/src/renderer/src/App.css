@@ -1,0 +1,467 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 위젯 전체 */
+.widget {
+  height: 100vh;
+  background: rgba(14, 14, 18, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color, #f0f0f0);
+  overflow: hidden;
+}
+
+/* 상단 바 */
+.bar {
+  -webkit-app-region: drag;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+/* 날짜 (탭 전환 버튼) */
+.bar-date-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 2px 6px;
+  border-radius: 5px;
+  transition: opacity 0.12s, background 0.12s;
+}
+
+.bar-date-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 우측 바 영역 */
+.bar-right {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bar-date {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.4;
+}
+
+.bar-count {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.45;
+  padding: 0 2px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.bar-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.4;
+  cursor: pointer;
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, opacity 0.12s;
+  padding: 0;
+}
+
+.bar-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+
+.bar-btn.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 설정 패널 */
+.settings-panel {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-label {
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.55;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.settings-value {
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.4;
+  width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.color-picker {
+  -webkit-app-region: no-drag;
+  width: 28px;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 1px;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.color-picker::-webkit-color-swatch-wrapper { padding: 0; border-radius: 3px; }
+.color-picker::-webkit-color-swatch { border: none; border-radius: 3px; }
+
+.opacity-slider {
+  -webkit-app-region: no-drag;
+  flex: 1;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-color, #f0f0f0);
+  opacity: 0.8;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.opacity-slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+/* ── 로그인 화면 ── */
+.login-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  gap: 10px;
+}
+
+.login-sent-icon {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.login-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+}
+
+.login-desc {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.5;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.login-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  caret-color: currentColor;
+  margin-top: 4px;
+}
+
+.login-input::placeholder { color: inherit; opacity: 0.3; }
+.login-input:focus { border-color: rgba(255, 255, 255, 0.25); }
+
+.login-input-code {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 6px;
+}
+
+.login-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 7px;
+  padding: 8px;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.login-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+.login-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.login-error {
+  font-size: 10px;
+  color: #f87171;
+  text-align: center;
+}
+
+.login-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.login-footer-sep {
+  color: inherit;
+  opacity: 0.25;
+  font-size: 11px;
+}
+
+.login-text-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.4;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: opacity 0.12s;
+}
+
+.login-text-btn:hover { opacity: 0.8; }
+
+/* 로그아웃 버튼 */
+.logout-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.35;
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.12s;
+}
+
+.logout-btn:hover { opacity: 0.7; }
+
+/* ── 메모 탭 ── */
+.memo-textarea {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1.7;
+  padding: 10px 12px;
+  resize: none;
+  caret-color: currentColor;
+  opacity: 0.85;
+}
+
+.memo-textarea::placeholder {
+  color: inherit;
+  opacity: 0.25;
+}
+
+/* ── 할일 탭 ── */
+.todo-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.todo-list::-webkit-scrollbar { width: 3px; }
+.todo-list::-webkit-scrollbar-track { background: transparent; }
+.todo-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.btn-add-inline {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: inherit;
+  opacity: 0.35;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  text-align: left;
+  padding: 7px 10px;
+  transition: opacity 0.12s, background 0.12s;
+}
+
+.btn-add-inline:hover {
+  opacity: 0.7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.empty-msg {
+  text-align: center;
+  color: inherit;
+  opacity: 0.3;
+  padding: 20px 0;
+  font-size: 11px;
+}
+
+.date-sep {
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.4;
+  padding: 6px 10px 3px;
+  letter-spacing: 0.3px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  transition: background 0.1s;
+}
+
+.todo-item:hover { background: rgba(255, 255, 255, 0.06); }
+.todo-item:hover .btn-delete { opacity: 0.4; }
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-icon {
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.5;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.todo-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  caret-color: currentColor;
+}
+
+.todo-input::placeholder { color: inherit; opacity: 0.3; }
+
+.status-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 0;
+  color: inherit;
+  opacity: 0.55;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.status-btn:hover { transform: scale(1.2); opacity: 1; }
+.status-done .status-btn { color: var(--check-color, #6ee7b7); opacity: 1; }
+
+.todo-title {
+  flex: 1;
+  font-size: 12px;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+}
+
+.status-done .todo-title { opacity: 0.35; text-decoration: line-through; }
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0 2px;
+  line-height: 1;
+  opacity: 0;
+  transition: color 0.1s, opacity 0.1s;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover { color: #f87171; opacity: 1 !important; }
